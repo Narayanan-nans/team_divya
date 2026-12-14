@@ -1,0 +1,24 @@
+# Python
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Node / Frontend
+frontend/node_modules/
+node_modules/
+frontend/dist/
+dist/
+*.local
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE / Editor
+.vscode/
+.idea/
