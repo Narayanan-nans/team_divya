@@ -1,3 +1,12 @@
+export interface LanguageOption {
+  code: string;
+  name: string;
+  nativeName: string;
+  brailleStandard: string;
+  speechLang: string;
+  ocrScript: string;
+}
+
 export interface BrailleCell {
   char: string;
   label: string;
@@ -24,6 +33,10 @@ export interface OcrWord {
 
 export interface OcrResponse {
   engine: string;
+  language: string;
+  languageName: string;
+  brailleStandard: string;
+  speechLang: string;
   processingTimeMs: number;
   imageWidth: number;
   imageHeight: number;
@@ -36,4 +49,5 @@ export interface HealthResponse {
   status: string;
   engine: string;
   device: string;
+  languages?: LanguageOption[];
 }

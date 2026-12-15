@@ -17,6 +17,7 @@ import { BrailleCellView } from './BrailleCellView';
 
 interface BraillePlayerPaneProps {
   words: OcrWord[];
+  brailleStandard?: string;
   currentIndex: number;
   isPlaying: boolean;
   speed: number;
@@ -46,6 +47,7 @@ function formatTime(seconds: number): string {
 
 export const BraillePlayerPane: React.FC<BraillePlayerPaneProps> = ({
   words,
+  brailleStandard,
   currentIndex,
   isPlaying,
   speed,
@@ -134,6 +136,9 @@ export const BraillePlayerPane: React.FC<BraillePlayerPaneProps> = ({
                 Word <strong>{currentIndex + 1}</strong> of <strong>{words.length}</strong>
               </div>
               <div className="stage-badges">
+                {brailleStandard && (
+                  <span className="meta-pill standard-pill">{brailleStandard}</span>
+                )}
                 <span className="meta-pill">
                   {currentWord.cells.length}{' '}
                   {currentWord.cells.length === 1 ? 'Cell' : 'Cells'}

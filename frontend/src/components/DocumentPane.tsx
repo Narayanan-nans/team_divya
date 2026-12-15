@@ -9,29 +9,39 @@ import {
   Replace,
   AlertCircle,
 } from 'lucide-react';
-import { OcrResponse } from '../types';
+import { LanguageOption, OcrResponse } from '../types';
 
 interface DocumentPaneProps {
   imageUrl: string | null;
   fileName: string | null;
+  languages: LanguageOption[];
+  selectedLang: string;
+  activeLanguageLabel: string;
+  activeBrailleStandard: string;
   ocrData: OcrResponse | null;
   currentIndex: number;
   isLoading: boolean;
   error: string | null;
   onFileSelected: (file: File) => void;
   onLoadSample: () => void;
+  onSelectSampleLanguage: (langCode: string) => void;
   onSelectWord: (index: number) => void;
 }
 
 export const DocumentPane: React.FC<DocumentPaneProps> = ({
   imageUrl,
   fileName,
+  languages,
+  selectedLang,
+  activeLanguageLabel,
+  activeBrailleStandard,
   ocrData,
   currentIndex,
   isLoading,
   error,
   onFileSelected,
   onLoadSample,
+  onSelectSampleLanguage,
   onSelectWord,
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -165,6 +175,26 @@ export const DocumentPane: React.FC<DocumentPaneProps> = ({
               <span>Load Sample Page</span>
             </button>
           </div>
+
+          <div
+            className="sample-lang-strip"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <span className="sample-strip-label">Quick Test Samples:</span>
+            <div className="sample-lang-pills">
+              {languages.map((lang) => (
+                <button
+                  key={lang.code}
+                  type="button"
+                  className={`sample-lang-pill ${selectedLang === lang.code ? 'active' : ''}`}
+                  onClick={() => onSelectSampleLanguage(lang.code)}
+                  disabled={isLoading}
+                >
+                  {lang.name} ({lang.nativeName})
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       ) : (
         <div className="document-workspace">
@@ -172,8 +202,8 @@ export const DocumentPane: React.FC<DocumentPaneProps> = ({
             {isLoading && (
               <div className="ocr-loading-overlay">
                 <Loader2 size={36} className="spin" />
-                <p>Running local CPU OCR model...</p>
-                <span>Extracting words &amp; generating Braille cells</span>
+                <p>Running {activeLanguageLabel} CPU OCR model...</p>
+                <span>Converting words to {activeBrailleStandard}</span>
               </div>
             )}
 
@@ -223,7 +253,7 @@ export const DocumentPane: React.FC<DocumentPaneProps> = ({
               <span>Extracted Words ({ocrData?.wordCount ?? 0})</span>
               {ocrData && (
                 <span className="ocr-timing">
-                  CPU OCR: {ocrData.processingTimeMs} ms
+                  {ocrData.languageName} · {ocrData.engine}: {ocrData.processingTimeMs} ms
                 </span>
               )}
             </div>
